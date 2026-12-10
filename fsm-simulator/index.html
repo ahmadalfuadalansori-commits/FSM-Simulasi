@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FSM Simulator — TBO</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="panel">
+      <h1>🎯 FSM Simulator</h1>
+      <p class="subtitle">DFA &amp; NFA — Tugas Teori Bahasa dan Otomata</p>
+
+      <h2>Definisi Mesin</h2>
+      <textarea id="fsm-def" spellcheck="false"></textarea>
+      <p class="hint">
+        Format: <code>#states</code>, <code>#initial</code>, <code>#accepting</code>,
+        <code>#alphabet</code>, <code>#transitions</code><br />
+        Transisi: <code>from:symbol&gt;to</code> — kosongkan simbol untuk ε.
+      </p>
+      <div class="controls">
+        <button id="load-btn" class="success">Load FSM</button>
+        <button id="example-dfa" class="secondary">Contoh DFA</button>
+        <button id="example-nfa" class="secondary">Contoh NFA</button>
+      </div>
+
+      <h2>Test String</h2>
+      <input type="text" id="test-string" value="aab" spellcheck="false" />
+      <div id="string-view"></div>
+
+      <div class="controls">
+        <button id="start-btn">Start</button>
+        <button id="back-btn" disabled>◀ Back</button>
+        <button id="forward-btn" disabled>Step ▶</button>
+        <button id="run-btn" disabled>Run All</button>
+        <button id="reset-btn" class="secondary" disabled>Reset</button>
+      </div>
+
+      <div id="status">Klik "Load FSM" lalu "Start" untuk memulai.</div>
+    </aside>
+
+    <main class="graph-panel">
+      <svg id="graph" viewBox="0 0 900 700" preserveAspectRatio="xMidYMid meet"></svg>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
